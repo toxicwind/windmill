@@ -1,0 +1,123 @@
+{
+	"generatedAt": "2026-10-21T04:07:37.678Z",
+	"blueprint": {
+		"serverName": "mcp-project-windmill",
+		"namespacePrefix": "windmill",
+		"targetDir": ".",
+		"projectType": "generic",
+		"plugins": [],
+		"tools": [
+			{
+				"name": "check_project_state",
+				"description": "Single source of truth the agent calls first each turn: returns conventions, gates and what to do next."
+			},
+			{
+				"name": "get_validation_matrix",
+				"description": "Returns the quality-gate commands per scope."
+			},
+			{
+				"name": "run_start",
+				"description": "Run the project's start command and return a structured pass/fail report."
+			}
+		],
+		"prompts": [
+			{
+				"name": "start",
+				"description": "Orient and start working in this project.",
+				"body": "You are working in **windmill** (`generic`, `javascript`).\n\nFirst call `windmill_overview` — it is the canonical map of this server's tools, plugins and a `recommendedNextAction`. Follow the recommendation.\n\n## Project shape\n\n- Type: `generic`\n- Framework: _(none detected)_\n- Monorepo tool: _(none)_\n- Test runner: `unknown`\n- Package manager: `unknown`\n\n## Quality gates\n\n- `start` → `bun run server.ts`\n\n## When you change the project\n\n1. Re-run `windmill_analyze_project` to refresh the analysis.\n2. If the project grew (new scripts, new framework deps, new monorepo packages), call `windmill_plan_mcp_project` to refresh the blueprint and `windmill_create_project` to materialise the new tools.\n3. Never invent tool names; only call what `overview` lists."
+			},
+			{
+				"name": "fix quality",
+				"description": "Run the gates and fix what fails.",
+				"body": "Run the project quality gates in this order and fix what fails:\n1. `start` → `bun run server.ts`\n\nIf a gate is broken because of an external dep (downstream service, network, missing env), record it as `external-gate-blocker` with the evidence and continue."
+			}
+		],
+		"skills": [
+			{
+				"name": "project standards",
+				"description": "Closed stack and conventions of the project.",
+				"body": "## Project facts\n\n- Name: `windmill`\n- Type: `generic`\n- Language: `javascript`\n- Framework: `(none)`\n- Monorepo: `(none)`\n- Package manager: `unknown`\n- Test runner: `unknown`\n- MCP server: PRESENT (evidence: - `found .vscode/mcp.json`\n- `found server.ts`)\n- CI: _(none detected)_\n- Agent configs already in repo: - `CLAUDE.md`\n- `AGENTS.md`\n- `copilot-instructions`\n- `github-agents`\n\n## Language conventions\n\n- Use JSDoc for exported APIs; treat JSDoc types as a contract.\n\n",
+				"whenToUse": [
+					"Before writing or reviewing code in this project.",
+					"When a code review questions a project-wide convention."
+				]
+			}
+		],
+		"agents": [
+			{
+				"slot": "orchestrator",
+				"description": "Root orchestrator for this project."
+			}
+		],
+		"tests": true,
+		"hasExistingServer": true,
+		"adoptionStrategy": {
+			"mode": "augment",
+			"selectedCapabilities": [
+				"tools",
+				"prompts",
+				"resources",
+				"knowledge",
+				"skills",
+				"agents",
+				"mcp-config",
+				"proposal-workflow"
+			],
+			"operations": [
+				{
+					"capability": "tools",
+					"action": "merge"
+				},
+				{
+					"capability": "prompts",
+					"action": "merge"
+				},
+				{
+					"capability": "resources",
+					"action": "merge"
+				},
+				{
+					"capability": "knowledge",
+					"action": "merge"
+				},
+				{
+					"capability": "skills",
+					"action": "merge"
+				},
+				{
+					"capability": "agents",
+					"action": "merge"
+				},
+				{
+					"capability": "mcp-config",
+					"action": "merge"
+				},
+				{
+					"capability": "proposal-workflow",
+					"action": "merge"
+				}
+			],
+			"protectedCapabilities": [
+				"skills",
+				"agents",
+				"mcp-config",
+				"proposal-workflow"
+			],
+			"requiresExplicitReplacementConsent": false
+		},
+		"defaults": {
+			"keepLegacy": false,
+			"reasons": [
+				"greenfield-safe default"
+			],
+			"warnings": []
+		},
+		"notes": [
+			"Add project-specific tools as patterns emerge.",
+			"An MCP server already exists (found .vscode/mcp.json; found server.ts): analyze it and integrate it with delendai instead of replacing it — register it alongside, reuse its tools, and adopt delendai conventions incrementally.",
+			"Generate a test alongside each tool.",
+			"Align with the existing agent config (CLAUDE.md, AGENTS.md, copilot-instructions, github-agents).",
+			"Recommended keepLegacy=false: greenfield-safe default."
+		]
+	}
+}

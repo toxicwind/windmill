@@ -1,0 +1,6 @@
+{"version":1,"ts":"2026-10-21T04:07:37.642Z","kind":"session.started","meta":{"mode":"managed","workspace":"/home/toxic/estate/ranch/windmill"},"sessionId":"mvhlctka-a9c4dbc908"}
+{"version":1,"ts":"2026-10-21T04:07:38.767Z","kind":"tool.started","toolName":"delendai_overview","sessionId":"mvhlctka-a9c4dbc908"}
+{"version":1,"ts":"2026-10-21T04:07:38.773Z","kind":"tool.completed","toolName":"delendai_overview","elapsedMs":6.100329000000329,"error":false,"estimatedTokens4B":344,"sessionId":"mvhlctka-a9c4dbc908"}
+{"version":1,"ts":"2026-10-21T04:11:02.267Z","kind":"session.started","meta":{"mode":"managed","workspace":"/home/toxic/estate/ranch/windmill"},"sessionId":"mvhlh7gb-5aa7a0505c"}
+{"version":1,"ts":"2026-10-21T04:11:03.424Z","kind":"tool.started","toolName":"delendai_overview","sessionId":"mvhlh7gb-5aa7a0505c"}
+{"version":1,"ts":"2026-10-21T04:11:03.429Z","kind":"tool.completed","toolName":"delendai_overview","elapsedMs":4.537975000000188,"error":false,"estimatedTokens4B":344,"sessionId":"mvhlh7gb-5aa7a0505c"}
